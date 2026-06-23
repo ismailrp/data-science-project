@@ -1,0 +1,45 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data (raw/processed/external data usually not pushed)
+data/raw/*
+data/processed/*
+data/external/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/external/.gitkeep
+
+# Models & artifacts
+models/saved_models/*
+models/artifacts/*
+models/logs/*
+!models/saved_models/.gitkeep
+!models/artifacts/.gitkeep
+!models/logs/.gitkeep
+
+# Reports (generated)
+reports/figures/*
+!reports/figures/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Docker
+*.pid
