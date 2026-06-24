@@ -2,7 +2,7 @@
 import pickle
 from pathlib import Path
 
-import pandas as pd
+import polars as pl
 import yaml
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
@@ -18,10 +18,10 @@ def load_config(config_path: str = "config/config.yaml") -> dict:
 def train_model(config: dict | None = None):
     config = config or load_config()
 
-    df = pd.read_csv(config["data"]["processed_path"])
+    df = pl.read_csv(config["data"]["processed_path"])
     features = FEATURE_COLUMNS + ["petal_area", "sepal_area"]
-    X = df[features]
-    y = df["target"]
+    X = df.select(features).to_numpy()
+    y = df.select("target").to_numpy().ravel()
 
     X_train, X_test, y_train, y_test = train_test_split(
         X, y,

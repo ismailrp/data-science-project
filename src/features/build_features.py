@@ -1,5 +1,5 @@
 """Feature engineering for the Iris dataset."""
-import pandas as pd
+import polars as pl
 from pathlib import Path
 
 
@@ -12,17 +12,19 @@ FEATURE_COLUMNS = [
 
 
 def build_features(input_path: str = "data/raw/iris.csv",
-                    output_path: str = "data/processed/iris_processed.csv") -> pd.DataFrame:
-    df = pd.read_csv(input_path)
+                    output_path: str = "data/processed/iris_processed.csv") -> pl.DataFrame:
+    df = pl.read_csv(input_path)
 
-    df["petal_area"] = df["petal length (cm)"] * df["petal width (cm)"]
-    df["sepal_area"] = df["sepal length (cm)"] * df["sepal width (cm)"]
+    df = df.with_columns(
+        (pl.col("petal length (cm)") * pl.col("petal width (cm)")).alias("petal_area"),
+        (pl.col("sepal length (cm)") * pl.col("sepal width (cm)")).alias("sepal_area"),
+    )
 
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(output_path, index=False)
+    df.write_csv(output_path)
     return df
 
 
 if __name__ == "__main__":
     df = build_features()
-    print(f"Saved processed dataset with {df.shape[1]} columns to data/processed/iris_processed.csv")
+    print(f"Saved processed dataset with {df.width} columns to data/processed/iris_processed.csv")

@@ -1,5 +1,3 @@
-import pandas as pd
-
 from src.data.make_dataset import make_dataset
 from src.features.build_features import build_features, FEATURE_COLUMNS
 
@@ -9,7 +7,7 @@ def test_make_dataset_shape(tmp_path):
     df = make_dataset(output_path=str(output_path))
 
     assert output_path.exists()
-    assert df.shape[0] == 150
+    assert df.height == 150
     for col in FEATURE_COLUMNS:
         assert col in df.columns
 

@@ -1,7 +1,7 @@
 """Load the trained model and run predictions."""
 import pickle
 
-import pandas as pd
+import polars as pl
 
 
 def load_model(model_path: str = "models/saved_models/iris_model.pkl"):
@@ -9,17 +9,17 @@ def load_model(model_path: str = "models/saved_models/iris_model.pkl"):
         return pickle.load(f)
 
 
-def predict(model, X: pd.DataFrame):
-    return model.predict(X)
+def predict(model, X: pl.DataFrame):
+    return model.predict(X.to_numpy())
 
 
 if __name__ == "__main__":
     model = load_model()
-    df = pd.read_csv("data/processed/iris_processed.csv")
+    df = pl.read_csv("data/processed/iris_processed.csv")
     features = [
         "sepal length (cm)", "sepal width (cm)",
         "petal length (cm)", "petal width (cm)",
         "petal_area", "sepal_area",
     ]
-    preds = predict(model, df[features].head())
+    preds = predict(model, df.select(features).head())
     print("Predictions:", preds)
